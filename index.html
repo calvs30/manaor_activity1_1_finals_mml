@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100 flex flex-col items-center justify-center min-h-screen">
+    <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-2xl">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+            Things I Want to Explore in Life
+        </h2>
+
+        <ul id="goalList" class="list-disc pl-6 space-y-2 text-gray-800">
+            <li>Travel to different countries</li>
+            <li>Learn a new language</li>
+            <li>Learn and master data analytics</li>
+            <li>Build my own business</li>
+            <li>Achieve financial independence</li>
+        </ul>
+
+        <div class="mt-6 flex gap-2">
+            <input 
+                type="text" 
+                id="newItem" 
+                placeholder="Enter new goal" 
+                class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+            >
+            <button onclick="addNewItem()" 
+                class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition">
+                Add
+            </button>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="changeFont()" 
+                class="bg-sky-700 text-white py-2 rounded-lg hover:bg-sky-600 transition">
+                Change Font Style
+            </button>
+
+            <button onclick="makeBold()" 
+                class="bg-rose-700 text-white py-2 rounded-lg hover:bg-rose-600 transition">
+                Make Items Bold
+            </button>
+        </div>
+
+    </div>
+
+
+    <script>
+        function addNewItem() {
+			var myInput = document.getElementById("newItem").value;
+            if (myInput.trim() === "") {
+                alert("Please enter something!");
+                return;
+            }
+
+			var ul = document.querySelector('ul');
+			var li = document.createElement('li');
+			li.appendChild(document.createTextNode(myInput));
+			ul.appendChild(li);
+            document.getElementById("newItem").value = "";
+        }
+
+        let currentFont = 0;
+        function changeFont() {
+            var items = document.querySelectorAll("#goalList li");
+            var fonts = [
+                "Courier New, monospace",
+                "Playfair, serif",
+                "Arial, sans-serif",
+                "Dancing Script, cursive"
+            ];
+
+            items.forEach(function(item) {
+                item.style.fontFamily = fonts[currentFont];
+            });
+
+            currentFont = (currentFont + 1) % fonts.length;
+        }
+
+        let isBold = false;
+        function makeBold() {
+            var items = document.querySelectorAll("#goalList li");
+
+            isBold = !isBold;
+
+            items.forEach(function(item) {
+                item.style.fontWeight = isBold ? "bold" : "normal";
+            });
+        }
+
+    </script>
+
+</body>
+</html>
